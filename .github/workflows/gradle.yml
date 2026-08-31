@@ -1,4 +1,4 @@
-name: Security Question API Workflow
+  name: Security Question API Workflow
 on:
   push:
     branches:
@@ -32,7 +32,7 @@ jobs:
         uses: mr-smithers-excellent/docker-build-push@v6.8
         with:
           image: elleined/security-question-api
-          tags: latest, v2.0.0
+          tags: latest, v2.0.1
           registry: docker.io
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
