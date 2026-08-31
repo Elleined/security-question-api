@@ -1,4 +1,4 @@
-  name: Security Question API Workflow
+name: Security Question API Workflow
 on:
   push:
     branches:
