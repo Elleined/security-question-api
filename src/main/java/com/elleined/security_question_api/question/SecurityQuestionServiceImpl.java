@@ -1,7 +1,6 @@
 package com.elleined.security_question_api.question;
 
 import com.elleined.security_question_api.paging.PageRequest;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -19,13 +18,11 @@ public class SecurityQuestionServiceImpl implements SecurityQuestionService {
     }
 
     @Override
-    @Cacheable(value = "securityQuestion:getAll", key = "#name + '-' + #request.page + '-' + #request.size")
     public List<SecurityQuestionDTO> getAll(String name, PageRequest request) {
         return securityQuestionRepository.findAll(name, request.page(), request.size());
     }
 
     @Override
-    @Cacheable(value = "securityQuestion:getAllTotal", key = "#name", condition = "#name != null")
     public int getAllTotal(String name) {
         return securityQuestionRepository.findAllTotal(name);
     }

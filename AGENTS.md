@@ -7,7 +7,6 @@ Operational instructions for AI coding agents working in `security-question-api`
 - **Java:** 25 (Gradle toolchain)
 - **Framework:** Spring Boot 3.5.16 (Groovy DSL Gradle)
 - **Database / Migrations:** MySQL + Spring Data JDBC + Flyway (`src/main/resources/db/migration`)
-- **Cache:** Redis (`@EnableCaching`, TTL configured via `REDIS_TTL`)
 - **Build & Verify:**
   - macOS / Linux: `./gradlew build --no-daemon`
   - Windows: `.\gradlew.bat build --no-daemon`
