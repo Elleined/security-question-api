@@ -5,10 +5,10 @@ A RESTful microservice written in Java with Spring Boot for managing predefined 
 ## Tech Stack
 
 - **Language:** Java 25 (toolchain)
-- **Framework:** Spring Boot 3.5.16 (`spring-boot-starter-web`, `spring-boot-starter-data-jdbc`, `spring-boot-starter-validation`, `spring-boot-starter-actuator`)
+- **Framework:** Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jdbc`, `spring-boot-starter-flyway`, `spring-boot-starter-validation`, `spring-boot-starter-actuator`)
 - **Database & Migrations:** MySQL, Flyway
 - **Security:** Spring Security Crypto (`BCryptPasswordEncoder`, strength 12)
-- **API Docs:** Springdoc OpenAPI (`2.9.0`)
+- **API Docs:** Springdoc OpenAPI (`3.3.0`)
 - **Build Tool:** Gradle (Groovy DSL, Gradle Wrapper `9.9.4`)
 - **Static Analysis:** Error Prone (`4.4.0` / `error_prone_core:2.54.0`) + NullAway (`0.14.4`, JSpecify mode)
 

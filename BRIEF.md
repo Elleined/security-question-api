@@ -38,4 +38,3 @@ Data is persisted in MySQL using Spring Data JDBC and Flyway migrations (`V1__sc
 - **Health check:** `GET /api/v2/sqa/actuator/health` (expected `{"status":"UP"}`).
 - **Gotchas:**
   - `ALLOWED_ORIGINS` must have no spaces after commas.
-  - Spring Boot `3.5.x` OSS support ended June 2026; plan a follow-up upgrade to Spring Boot `4.x`.

@@ -5,7 +5,7 @@ Operational instructions for AI coding agents working in `security-question-api`
 ## Stack & Commands
 
 - **Java:** 25 (Gradle toolchain)
-- **Framework:** Spring Boot 3.5.16 (Groovy DSL Gradle)
+- **Framework:** Spring Boot 4.2.0 (Groovy DSL Gradle)
 - **Database / Migrations:** MySQL + Spring Data JDBC + Flyway (`src/main/resources/db/migration`)
 - **Build & Verify:**
   - macOS / Linux: `./gradlew build --no-daemon`
@@ -38,7 +38,6 @@ Operational instructions for AI coding agents working in `security-question-api`
 
 - Use JUnit 5 via `useJUnitPlatform()`.
 - Companion project skills installed in `.agents/skills/`:
-  - `standardizing-spring-boot-repo`
   - `java-springboot`
   - `spring-boot-testing`
   - `java-junit`
