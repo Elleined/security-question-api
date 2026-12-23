@@ -81,18 +81,20 @@ security-question-api/
 
 ## Setup & Running in Development Mode
 
+Run the following commands from `deployment/dev/`:
+
 1. Copy the development environment template:
    - **macOS / Linux:**
      ```bash
-     cp deployment/dev/.env.example deployment/dev/.env
+     cp .env.example .env
      ```
    - **Windows (PowerShell):**
      ```powershell
-     Copy-Item deployment/dev/.env.example deployment/dev/.env
+     Copy-Item .env.example .env
      ```
 2. Start MySQL for local development:
    ```bash
-   docker compose -f deployment/dev/docker-compose.yml --env-file deployment/dev/.env up -d
+   docker compose up -d
    ```
 3. Run `SecurityQuestionApiApplication` from your IDE with environment variables loaded from `deployment/dev/.env` in your Run Configuration. All properties have zero-config dev defaults in `src/main/resources/application.properties` (port `8090`).
 4. Verify the service is healthy:
@@ -103,9 +105,11 @@ security-question-api/
 
 ## Setup & Running in Production Mode (Docker)
 
+Run the following commands from `deployment/prod/`:
+
 1. Copy the production environment template and populate all required secrets:
    ```bash
-   cp deployment/prod/.env.example deployment/prod/.env
+   cp .env.example .env
    ```
 2. Checklist before starting:
    - Set `ALLOWED_ORIGINS` (comma-separated, no spaces).
@@ -114,19 +118,19 @@ security-question-api/
    - Confirm `PORT=8091`, `IMAGE_TAG=latest`, and `SPRING_OPENAPI_ENABLED=false`.
 3. Pull the image and start the stack:
    ```bash
-   docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env pull
-   docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env up -d
+   docker compose pull
+   docker compose up -d
    ```
 4. Verify status, logs, and health:
    ```bash
-   docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env ps
-   docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env logs -f security-question-api
+   docker compose ps
+   docker compose logs -f security-question-api
    curl http://localhost:8091/api/v2/sqa/actuator/health
    ```
    Expected response includes `{"status":"UP"}`.
 5. Day-2 operations:
-   - Stop: `docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env down`
-   - Update: `docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env pull && docker compose -f deployment/prod/docker-compose.yaml --env-file deployment/prod/.env up -d`
+   - Stop: `docker compose down`
+   - Update: `docker compose pull && docker compose up -d`
 
 ## Access API Endpoints Easily
 
