@@ -1,13 +1,12 @@
 # Security Question API
 
-A RESTful microservice written in Java with Spring Boot for managing predefined and user-defined security questions, securely hashing answers with BCrypt, storing data in MySQL via Spring Data JDBC and Flyway migrations, and caching results with Redis.
+A RESTful microservice written in Java with Spring Boot for managing predefined and user-defined security questions, securely hashing answers with BCrypt, and storing data in MySQL via Spring Data JDBC and Flyway migrations.
 
 ## Tech Stack
 
 - **Language:** Java 25 (toolchain)
-- **Framework:** Spring Boot 3.5.16 (`spring-boot-starter-web`, `spring-boot-starter-data-jdbc`, `spring-boot-starter-data-redis`, `spring-boot-starter-validation`, `spring-boot-starter-actuator`)
+- **Framework:** Spring Boot 3.5.16 (`spring-boot-starter-web`, `spring-boot-starter-data-jdbc`, `spring-boot-starter-validation`, `spring-boot-starter-actuator`)
 - **Database & Migrations:** MySQL, Flyway
-- **Caching:** Redis
 - **Security:** Spring Security Crypto (`BCryptPasswordEncoder`, strength 12)
 - **API Docs:** Springdoc OpenAPI (`2.9.0`)
 - **Build Tool:** Gradle (Groovy DSL, Gradle Wrapper `9.9.4`)
@@ -16,7 +15,7 @@ A RESTful microservice written in Java with Spring Boot for managing predefined 
 ## Prerequisites
 
 - **JDK 25** (Eclipse Temurin recommended)
-- **Docker & Docker Compose** (for MySQL, Redis, and production deployment)
+- **Docker & Docker Compose** (for MySQL and production deployment)
 - **Git**
 - No global Gradle installation required — use the included Gradle Wrapper (`./gradlew` / `.\gradlew.bat`).
 
@@ -64,11 +63,6 @@ security-question-api/
 | `MYSQL_DATABASE` | `security_question_api_db` | `security_question_api_db` | MySQL database name |
 | `MYSQL_USER` | `root` | `root` | MySQL username |
 | `MYSQL_PASSWORD` | *(empty)* | `changeme` | MySQL password (required in prod) |
-| `REDIS_HOST` | `localhost` | `prod-sqa-redis-server` | Redis host |
-| `REDIS_PORT` | `6380` | `6379` | Redis port |
-| `REDIS_DATABASE` | `0` | `0` | Redis database index |
-| `REDIS_PASSWORD` | *(empty)* | `changeme` | Redis password (required in prod) |
-| `REDIS_TTL` | `1800s` | `1800s` | Cache entry TTL |
 
 ### Docker Compose Variables
 
@@ -82,10 +76,6 @@ security-question-api/
 | `MYSQL_HOST_PORT` | `3307` | Host port mapped to MySQL |
 | `MYSQL_CONTAINER_NAME` | `prod-sqa-mysql-server` | MySQL container name |
 | `MYSQL_CONTAINER_PORT` | `3306` | Internal MySQL container port |
-| `REDIS_IMAGE_TAG` | `8.0.2-alpine` | Redis image tag |
-| `REDIS_HOST_PORT` | `6380` | Host port mapped to Redis |
-| `REDIS_CONTAINER_NAME` | `prod-sqa-redis-server` | Redis container name |
-| `REDIS_CONTAINER_PORT` | `6379` | Internal Redis container port |
 | `NETWORK_NAME` | `prod-sqa-network` | Docker network name |
 | `VOLUME_NAME` | `prod-sqa-volume` | MySQL data volume name |
 
@@ -100,7 +90,7 @@ security-question-api/
      ```powershell
      Copy-Item deployment/dev/.env.example deployment/dev/.env
      ```
-2. Start MySQL and Redis for local development:
+2. Start MySQL for local development:
    ```bash
    docker compose -f deployment/dev/docker-compose.yml --env-file deployment/dev/.env up -d
    ```
@@ -119,7 +109,7 @@ security-question-api/
    ```
 2. Checklist before starting:
    - Set `ALLOWED_ORIGINS` (comma-separated, no spaces).
-   - Set `MYSQL_PASSWORD` and `REDIS_PASSWORD` to strong secrets.
+   - Set `MYSQL_PASSWORD` to a strong secret.
    - Set `UID` and `GID` to match the host user (`id -u` and `id -g`) so the non-root, `read_only: true` container runs cleanly.
    - Confirm `PORT=8091`, `IMAGE_TAG=latest`, and `SPRING_OPENAPI_ENABLED=false`.
 3. Pull the image and start the stack:

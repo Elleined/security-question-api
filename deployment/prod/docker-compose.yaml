@@ -17,11 +17,6 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
       - MYSQL_PORT=${MYSQL_CONTAINER_PORT:-3306}
       - MYSQL_DATABASE=${MYSQL_DATABASE:?MYSQL_DATABASE is required}
-      - REDIS_TTL=${REDIS_TTL:-1800s}
-      - REDIS_HOST=${REDIS_CONTAINER_NAME:-prod-sqa-redis-server}
-      - REDIS_PORT=${REDIS_CONTAINER_PORT:-6379}
-      - REDIS_DATABASE=${REDIS_DATABASE:-0}
-      - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD is required}
       - PORT=${PORT:?PORT is required}
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required}
@@ -34,8 +29,6 @@ services:
       - /tmp:size=64m
     depends_on:
       prod-sqa-mysql-server:
-        condition: service_healthy
-      prod-sqa-redis-server:
         condition: service_healthy
     deploy:
       resources:
@@ -75,29 +68,6 @@ services:
         max-file: "5"
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "${MYSQL_USER:?MYSQL_USER is required}", "--password=${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 30s
-
-  prod-sqa-redis-server:
-    image: redis:${REDIS_IMAGE_TAG:-8.0.2-alpine}
-    container_name: ${REDIS_CONTAINER_NAME:-prod-sqa-redis-server}
-    restart: unless-stopped
-    environment:
-      - TZ=${TZ:-Asia/Manila}
-      - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD is required}
-    ports:
-      - "${REDIS_HOST_PORT:-6380}:${REDIS_CONTAINER_PORT:-6379}"
-    networks:
-      - app-network
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "5"
-    healthcheck:
-      test: [ "CMD", "redis-cli", "--no-auth-warning", "-a", "$$REDIS_PASSWORD", "ping" ]
       interval: 30s
       timeout: 10s
       retries: 5
