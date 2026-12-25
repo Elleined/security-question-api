@@ -1,6 +1,8 @@
 package com.elleined.security_question_api.exception;
 
 import jakarta.validation.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
 import org.springframework.validation.ObjectError;
@@ -12,6 +14,7 @@ import java.util.List;
 
 @ControllerAdvice
 public class ExceptionController {
+    private static final Logger log = LoggerFactory.getLogger(ExceptionController.class);
 
     @ExceptionHandler(SecurityQuestionAPIException.class)
     public ResponseEntity<String> handleSecurityQuestionAPIException(SecurityQuestionAPIException ex) {
@@ -20,7 +23,8 @@ public class ExceptionController {
 
     @ExceptionHandler(SQLException.class)
     public ResponseEntity<String> handleSQLException(SQLException ex) {
-        return ResponseEntity.badRequest().body(ex.getMessage());
+        log.error("Database error occurred", ex);
+        return ResponseEntity.badRequest().body("A database error occurred");
     }
 
     @ExceptionHandler(BindException.class)

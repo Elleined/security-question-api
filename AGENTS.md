@@ -31,7 +31,7 @@ Operational instructions for AI coding agents working in `security-question-api`
 
 - **Never commit `.env` files.** Only edit and commit `.env.example` templates in `deployment/dev/` and `deployment/prod/`.
 - Security question answers are hashed with `BCryptPasswordEncoder` (strength `12`); DB column `answer` is `CHAR(60)`. Never store or return plaintext answers.
-- Flyway manages schema migrations (`V1__schema.sql`, `V2__initial_values.sql`, and repeatable `R__*.sql` files). Validate-on-migrate is enabled; never mutate applied versioned migrations.
+- Flyway manages schema migrations (`V1__schema.sql`, `V2__initial_values.sql`). Validate-on-migrate is enabled; never mutate applied versioned migrations.
 - `deployment/prod/docker-compose.yaml` runs the API container non-root (`UID`/`GID`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, with `/tmp` as `tmpfs`. Preserve these hardening settings.
 
 ## Testing & Skills
@@ -41,5 +41,7 @@ Operational instructions for AI coding agents working in `security-question-api`
   - `java-springboot`
   - `spring-boot-testing`
   - `java-junit`
+  - `java-typescript-tests`
   - `springboot-security`
   - `spring-boot-openapi-documentation`
+  - `code-review-improvements`
