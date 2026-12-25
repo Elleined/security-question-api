@@ -21,7 +21,7 @@ All endpoints are served under context path `/api/v2/sqa`:
   - `PATCH` — Update an existing custom question/answer.
   - `POST /is-answer-correct` — Verify a submitted answer against the stored BCrypt hash.
 
-Data is persisted in MySQL using Spring Data JDBC and Flyway migrations (`V1__schema.sql`, `V2__initial_values.sql`, repeatable `R__*.sql` files).
+Data is persisted in MySQL using Spring Data JDBC with direct parameterized queries and Flyway schema migrations (`V1__schema.sql`, `V2__initial_values.sql`).
 
 ## Key Design Decisions
 

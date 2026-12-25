@@ -15,31 +15,37 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class SecurityQuestionServiceImplTest {
+class SecurityQuestionServiceTest {
 
     @Mock
     private SecurityQuestionRepository securityQuestionRepository;
 
     @InjectMocks
-    private SecurityQuestionServiceImpl service;
+    private SecurityQuestionService service;
 
     @Test
-    void getAllDelegatesToRepository() {
+    void getAllDelegatesToRepositoryWithComputedOffset() {
+        // Arrange
         SecurityQuestionDTO dto = new SecurityQuestionDTO(UUID.randomUUID(), "What is your pet's name?");
-        when(securityQuestionRepository.findAll("pet", 1, 5)).thenReturn(List.of(dto));
+        when(securityQuestionRepository.findAll("pet", 5, 5)).thenReturn(List.of(dto));
 
-        List<SecurityQuestionDTO> result = service.getAll("pet", PageRequest.of(1, 5));
+        // Act
+        List<SecurityQuestionDTO> result = service.getAll("pet", PageRequest.of(2, 5));
 
+        // Assert
         assertThat(result).containsExactly(dto);
-        verify(securityQuestionRepository).findAll("pet", 1, 5);
+        verify(securityQuestionRepository).findAll("pet", 5, 5);
     }
 
     @Test
     void getAllTotalDelegatesToRepository() {
+        // Arrange
         when(securityQuestionRepository.findAllTotal("pet")).thenReturn(3);
 
+        // Act
         int total = service.getAllTotal("pet");
 
+        // Assert
         assertThat(total).isEqualTo(3);
         verify(securityQuestionRepository).findAllTotal("pet");
     }

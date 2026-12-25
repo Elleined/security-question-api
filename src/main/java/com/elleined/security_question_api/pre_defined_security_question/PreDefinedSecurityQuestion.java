@@ -16,6 +16,6 @@ public record PreDefinedSecurityQuestion(
         @Column("created_at") LocalDateTime createdAt,
         @Column("resource_id") UUID resourceId,
         @Column("answer") String answer,
-        @Column("question_id") AggregateReference<SecurityQuestion, UUID> question
+        @Column("security_question_id") AggregateReference<SecurityQuestion, UUID> question
 ) {
 }
