@@ -24,6 +24,19 @@ class PageableTest {
     }
 
     @Test
+    void pageRequestRejectsSizeExceedingMax() {
+        assertThatThrownBy(() -> PageRequest.of(1, PageRequest.MAX_SIZE + 1))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Page size must not exceed " + PageRequest.MAX_SIZE);
+    }
+
+    @Test
+    void pageRequestComputesOffset() {
+        assertThat(PageRequest.of(1, 5).offset()).isZero();
+        assertThat(PageRequest.of(3, 5).offset()).isEqualTo(10);
+    }
+
+    @Test
     void pageableComputesPaginationMetadata() {
         Pageable<String> firstPage = Pageable.of(List.of("a", "b"), PageRequest.of(1, 2), 5);
         assertThat(firstPage.getTotalPages()).isEqualTo(3);

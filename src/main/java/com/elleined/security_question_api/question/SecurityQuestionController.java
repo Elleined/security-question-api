@@ -20,8 +20,8 @@ public class SecurityQuestionController {
 
     @GetMapping
     public Pageable<SecurityQuestionDTO> getAll(@RequestParam(value = "name", required = false) String name,
-                                                @RequestParam(value = "page", defaultValue = "1", required = false) int page,
-                                                @RequestParam(value = "size", defaultValue = "5", required = false) int size) {
+                                                @RequestParam(value = "page", defaultValue = "1") int page,
+                                                @RequestParam(value = "size", defaultValue = "5") int size) {
 
         PageRequest request = PageRequest.of(page, size);
         int totalElements = securityQuestionService.getAllTotal(name);

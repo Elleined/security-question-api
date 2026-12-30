@@ -5,7 +5,7 @@ Operational instructions for AI coding agents working in `security-question-api`
 ## Stack & Commands
 
 - **Java:** 25 (Gradle toolchain)
-- **Framework:** Spring Boot 4.2.0 (Groovy DSL Gradle)
+- **Framework:** Spring Boot 4.2.1 (Groovy DSL Gradle)
 - **Database / Migrations:** MySQL + Spring Data JDBC + Flyway (`src/main/resources/db/migration`)
 - **Build & Verify:**
   - macOS / Linux: `./gradlew build --no-daemon`
@@ -41,7 +41,5 @@ Operational instructions for AI coding agents working in `security-question-api`
   - `java-springboot`
   - `spring-boot-testing`
   - `java-junit`
-  - `java-typescript-tests`
   - `springboot-security`
   - `spring-boot-openapi-documentation`
-  - `code-review-improvements`

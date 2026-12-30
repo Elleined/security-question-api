@@ -49,6 +49,19 @@ class ExceptionControllerTest {
     }
 
     @Test
+    void handleIllegalArgumentException_returnsBadRequestWithMessage() {
+        // Arrange
+        IllegalArgumentException ex = new IllegalArgumentException("Page number must be greater than zero");
+
+        // Act
+        ResponseEntity<String> response = exceptionController.handleIllegalArgumentException(ex);
+
+        // Assert
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(response.getBody()).isEqualTo("Page number must be greater than zero");
+    }
+
+    @Test
     void handleBindException_returnsBadRequestWithErrorMessages() {
         // Arrange
         BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), "request");
