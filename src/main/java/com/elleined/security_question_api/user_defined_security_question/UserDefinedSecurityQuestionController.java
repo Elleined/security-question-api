@@ -19,7 +19,7 @@ public class UserDefinedSecurityQuestionController {
     }
 
     @GetMapping
-    public Pageable<UserDefinedSecurityQuestionDTO> getAll(@RequestParam(value = "resource_id", required = false) UUID resourceId,
+    public Pageable<UserDefinedSecurityQuestionDTO> getAll(@RequestParam("resource_id") UUID resourceId,
                                                            @RequestParam(value = "page", defaultValue = "1", required = false) int page,
                                                            @RequestParam(value = "size", defaultValue = "5", required = false) int size) {
 

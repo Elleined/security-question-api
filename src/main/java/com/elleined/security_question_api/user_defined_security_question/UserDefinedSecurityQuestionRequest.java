@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public record UserDefinedSecurityQuestionRequest(
         @JsonProperty("id")
-        @NotNull(message = "Resource id is required")
+        @NotNull(message = "Id is required")
         UUID id,
 
         @JsonProperty("resource_id")
