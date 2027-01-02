@@ -21,11 +21,11 @@ Operational instructions for AI coding agents working in `security-question-api`
   - `pre_defined_security_question/` — Resource-linked answers to catalog questions (`GET`, `POST`, `PATCH`, `POST /is-answer-correct`)
   - `user_defined_security_question/` — Resource-linked custom questions and answers (`GET`, `POST`, `PATCH`, `POST /is-answer-correct`)
   - `config/` — `ApplicationConfig` (`BCryptPasswordEncoder(12)`), `CORSConfig`
-  - `exception/` — `SecurityQuestionAPIException` and `ExceptionController` (`@ControllerAdvice`)
+  - `exception/` — `SecurityQuestionAPIException` and `ExceptionController` (`@RestControllerAdvice` returning `ProblemDetail`, no logger)
   - `paging/` — Custom `Pageable` and `PageRequest`
 - Use constructor injection and preserve JSpecify `@Nullable` annotations where NullAway expects them.
-- Keep `CORSConfig` `.allowedMethods(...)` restricted strictly to HTTP methods actually exposed by controllers (`GET`, `POST`, `PATCH`).
-- Keep `ALLOWED_ORIGINS` comma-separated with **no spaces** after commas.
+- Keep `CORSConfig` driven by `allowed-origins` / `allowed-methods` (`List<String>`), with `ALLOWED_METHODS` restricted strictly to HTTP methods actually exposed by controllers (`GET,POST,PATCH`).
+- Keep `ALLOWED_ORIGINS` and `ALLOWED_METHODS` comma-separated with **no spaces** after commas.
 
 ## Critical Invariants & Security
 

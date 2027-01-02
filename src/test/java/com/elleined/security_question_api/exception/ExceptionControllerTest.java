@@ -5,13 +5,12 @@ import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.ProblemDetail;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.BindException;
 import org.springframework.validation.ObjectError;
 
 import java.sql.SQLException;
-import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -23,46 +22,33 @@ class ExceptionControllerTest {
     private final ExceptionController exceptionController = new ExceptionController();
 
     @Test
-    void handleSecurityQuestionAPIException_returnsBadRequestWithMessage() {
+    void handleBadRequest_securityQuestionAPIException_returnsProblemDetail() {
         // Arrange
         SecurityQuestionAPIException ex = new SecurityQuestionAPIException("combination already exists");
 
         // Act
-        ResponseEntity<String> response = exceptionController.handleSecurityQuestionAPIException(ex);
+        ProblemDetail problem = exceptionController.handleBadRequest(ex);
 
         // Assert
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).isEqualTo("combination already exists");
+        assertThat(problem.getStatus()).isEqualTo(HttpStatus.BAD_REQUEST.value());
+        assertThat(problem.getDetail()).isEqualTo("combination already exists");
     }
 
     @Test
-    void handleSQLException_returnsBadRequestWithMessage() {
-        // Arrange
-        SQLException ex = new SQLException("database error");
-
-        // Act
-        ResponseEntity<String> response = exceptionController.handleSQLException(ex);
-
-        // Assert
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).isEqualTo("A database error occurred");
-    }
-
-    @Test
-    void handleIllegalArgumentException_returnsBadRequestWithMessage() {
+    void handleBadRequest_illegalArgumentException_returnsProblemDetail() {
         // Arrange
         IllegalArgumentException ex = new IllegalArgumentException("Page number must be greater than zero");
 
         // Act
-        ResponseEntity<String> response = exceptionController.handleIllegalArgumentException(ex);
+        ProblemDetail problem = exceptionController.handleBadRequest(ex);
 
         // Assert
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).isEqualTo("Page number must be greater than zero");
+        assertThat(problem.getStatus()).isEqualTo(HttpStatus.BAD_REQUEST.value());
+        assertThat(problem.getDetail()).isEqualTo("Page number must be greater than zero");
     }
 
     @Test
-    void handleBindException_returnsBadRequestWithErrorMessages() {
+    void handleBadRequest_bindException_joinsValidationMessages() {
         // Arrange
         BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), "request");
         bindingResult.addError(new ObjectError("request", "Answer is required"));
@@ -70,16 +56,16 @@ class ExceptionControllerTest {
         BindException ex = new BindException(bindingResult);
 
         // Act
-        ResponseEntity<List<String>> response = exceptionController.handleBindException(ex);
+        ProblemDetail problem = exceptionController.handleBadRequest(ex);
 
         // Assert
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).containsExactly("Answer is required", "Resource id is required");
+        assertThat(problem.getStatus()).isEqualTo(HttpStatus.BAD_REQUEST.value());
+        assertThat(problem.getDetail()).isEqualTo("Answer is required; Resource id is required");
     }
 
     @Test
     @SuppressWarnings("unchecked")
-    void handleConstraintViolationException_returnsBadRequestWithPathAndMessage() {
+    void handleBadRequest_constraintViolationException_formatsPathAndMessage() {
         // Arrange
         ConstraintViolation<Object> violation = mock(ConstraintViolation.class);
         Path path = mock(Path.class);
@@ -89,10 +75,23 @@ class ExceptionControllerTest {
         ConstraintViolationException ex = new ConstraintViolationException(Set.of(violation));
 
         // Act
-        ResponseEntity<List<String>> response = exceptionController.handleConstraintViolationException(ex);
+        ProblemDetail problem = exceptionController.handleBadRequest(ex);
 
         // Assert
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).containsExactly("request.answer: must not be blank");
+        assertThat(problem.getStatus()).isEqualTo(HttpStatus.BAD_REQUEST.value());
+        assertThat(problem.getDetail()).isEqualTo("request.answer: must not be blank");
+    }
+
+    @Test
+    void handleDatabaseError_returnsInternalServerErrorWithoutLeakingSqlMessage() {
+        // Arrange
+        SQLException ex = new SQLException("SELECT secret_col FROM internal_table failed");
+
+        // Act
+        ProblemDetail problem = exceptionController.handleDatabaseError(ex);
+
+        // Assert
+        assertThat(problem.getStatus()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        assertThat(problem.getDetail()).isEqualTo("A database error occurred");
     }
 }
