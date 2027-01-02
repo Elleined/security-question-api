@@ -20,8 +20,8 @@ public class PreDefinedSecurityQuestionController {
 
     @GetMapping
     public Pageable<PreDefinedSecurityQuestionDTO> getAll(@RequestParam("resource_id") UUID resourceId,
-                                                          @RequestParam(value = "page", defaultValue = "1", required = false) int page,
-                                                          @RequestParam(value = "size", defaultValue = "5", required = false) int size) {
+                                                          @RequestParam(value = "page", defaultValue = "1") int page,
+                                                          @RequestParam(value = "size", defaultValue = "5") int size) {
 
         PageRequest request = PageRequest.of(page, size);
         int totalElements = preDefinedSecurityQuestionService.getAllTotal(resourceId);

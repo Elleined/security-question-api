@@ -20,8 +20,7 @@ public class SecurityQuestionService {
     }
 
     public List<SecurityQuestionDTO> getAll(@Nullable String name, @NotNull PageRequest request) {
-        int offset = (request.page() - 1) * request.size();
-        return securityQuestionRepository.findAll(name, request.size(), offset);
+        return securityQuestionRepository.findAll(name, request.size(), request.offset());
     }
 
     public int getAllTotal(@Nullable String name) {

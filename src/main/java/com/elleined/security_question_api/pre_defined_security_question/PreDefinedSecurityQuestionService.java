@@ -26,8 +26,7 @@ public class PreDefinedSecurityQuestionService {
     }
 
     public List<PreDefinedSecurityQuestionDTO> getAll(UUID resourceId, @NotNull PageRequest request) {
-        int offset = (request.page() - 1) * request.size();
-        return preDefinedSecurityQuestionRepository.findAll(resourceId, request.size(), offset);
+        return preDefinedSecurityQuestionRepository.findAll(resourceId, request.size(), request.offset());
     }
 
     public int getAllTotal(UUID resourceId) {
@@ -40,10 +39,7 @@ public class PreDefinedSecurityQuestionService {
             throw new SecurityQuestionAPIException("resource id and security question id combination already exists");
         }
 
-        String hashedAnswer = passwordEncoder.encode(request.answer());
-        if (hashedAnswer == null) {
-            throw new SecurityQuestionAPIException("Something went wrong while hashing the answer");
-        }
+        String hashedAnswer = hashAnswer(request.answer());
 
         try {
             preDefinedSecurityQuestionRepository.save(request.resourceId(), request.securityQuestionId(), hashedAnswer);
@@ -54,12 +50,7 @@ public class PreDefinedSecurityQuestionService {
 
     @Transactional
     public void updateAnswer(@NotNull PreDefinedSecurityQuestionRequest request) throws SecurityQuestionAPIException {
-        String hashedAnswer = passwordEncoder.encode(request.answer());
-        if (hashedAnswer == null) {
-            throw new SecurityQuestionAPIException("Something went wrong while hashing the answer");
-        }
-
-        preDefinedSecurityQuestionRepository.updateAnswer(request.resourceId(), request.securityQuestionId(), hashedAnswer);
+        preDefinedSecurityQuestionRepository.updateAnswer(request.resourceId(), request.securityQuestionId(), hashAnswer(request.answer()));
     }
 
     public boolean isAnswerCorrect(@NotNull PreDefinedSecurityQuestionRequest request) {
@@ -68,5 +59,13 @@ public class PreDefinedSecurityQuestionService {
             return false;
         }
         return passwordEncoder.matches(request.answer(), fetchedAnswer);
+    }
+
+    private String hashAnswer(String rawAnswer) throws SecurityQuestionAPIException {
+        String hashedAnswer = passwordEncoder.encode(rawAnswer);
+        if (hashedAnswer == null) {
+            throw new SecurityQuestionAPIException("Something went wrong while hashing the answer");
+        }
+        return hashedAnswer;
     }
 }
