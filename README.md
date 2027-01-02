@@ -8,7 +8,7 @@ A RESTful microservice written in Java with Spring Boot for managing predefined 
 - **Framework:** Spring Boot 4.2.1 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jdbc`, `spring-boot-starter-flyway`, `spring-boot-starter-validation`, `spring-boot-starter-actuator`)
 - **Database & Migrations:** MySQL, Flyway
 - **Security:** Spring Security Crypto (`BCryptPasswordEncoder`, strength 12)
-- **API Docs:** Springdoc OpenAPI (`3.3.0`)
+- **API Docs:** Springdoc OpenAPI (`3.3.1`)
 - **Build Tool:** Gradle (Groovy DSL, Gradle Wrapper `9.9.4`)
 - **Static Analysis:** Error Prone (`4.4.0` / `error_prone_core:2.54.0`) + NullAway (`0.14.4`, JSpecify mode)
 
@@ -57,6 +57,8 @@ security-question-api/
 | `PORT` | `8090` | `8091` | HTTP server port |
 | `LOG_LEVEL` | `DEBUG` | `INFO` | Logging level for app and JDBC |
 | `ALLOWED_ORIGINS` | Localhost frontend origins (comma-separated, no spaces) | `https://app.example.com` | Allowed CORS origins |
+| `ALLOWED_METHODS` | `GET,POST,PATCH` | `GET,POST,PATCH` | Allowed CORS HTTP methods (comma-separated, no spaces) |
+| `HEALTH_SHOW_DETAILS` | `always` | `never` | Actuator health details visibility |
 | `SPRING_OPENAPI_ENABLED` | `true` | `false` | Enables OpenAPI docs & Swagger UI |
 | `MYSQL_HOST` | `localhost` | `prod-sqa-mysql-server` | MySQL host |
 | `MYSQL_PORT` | `3307` | `3306` | MySQL port |

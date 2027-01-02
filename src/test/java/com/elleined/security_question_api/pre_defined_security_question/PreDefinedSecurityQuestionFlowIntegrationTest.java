@@ -25,6 +25,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
@@ -95,7 +96,8 @@ class PreDefinedSecurityQuestionFlowIntegrationTest {
 
         // Assert
         result.andExpect(status().isBadRequest())
-                .andExpect(content().string("resource id and security question id combination already exists"));
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.detail").value("resource id and security question id combination already exists"));
         verify(repository, never()).save(any(UUID.class), any(UUID.class), anyString());
     }
 }
